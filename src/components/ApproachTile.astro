@@ -4,7 +4,7 @@ import Icon from './Icon.astro';
 import { copy, principles } from '../content';
 ---
 
-<Expandable id="approach-dialog" label="Approach" bg="var(--bg-approach)" class="approach">
+<Expandable id="approach-dialog" label="Approach" bg="var(--bg-approach)" class="approach" next={{ id: 'stack-dialog', label: 'Stack' }}>
   <span class="arrow arrow-corner" aria-hidden="true"><Icon name="arrow" /></span>
   <p class="label">Approach</p>
   <h2 class="heading"><span class="scribble">How I build</span></h2>

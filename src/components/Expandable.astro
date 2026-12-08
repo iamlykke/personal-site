@@ -6,9 +6,11 @@ interface Props {
   label: string;
   bg: string;
   class?: string;
+  /** следующая плитка: ссылка внизу окна, чтобы листать разделы без возврата на главную */
+  next?: { id: string; label: string };
 }
 
-const { id, label, bg, class: className } = Astro.props;
+const { id, label, bg, class: className, next } = Astro.props;
 ---
 
 <section class:list={['tile', className]} data-expand={id}>
@@ -23,6 +25,16 @@ const { id, label, bg, class: className } = Astro.props;
       <button type="button" class="close" aria-label="Close"><Icon name="close" /></button>
     </header>
     <slot name="body" />
+    {
+      next && (
+        <button type="button" class="next" data-goto={next.id}>
+          <span class="label">Next</span>
+          <span class="next-title heading">
+            {next.label} <Icon name="arrow" />
+          </span>
+        </button>
+      )
+    }
   </div>
 </dialog>
 
@@ -110,6 +122,74 @@ const { id, label, bg, class: className } = Astro.props;
     background: inherit;
   }
 
+  /* после прокрутки заголовок сжимается в строку — на телефоне он съедал четверть экрана */
+  header :global(.big) {
+    transition: font-size 0.35s var(--ease);
+  }
+
+  header :global(.label) {
+    transition:
+      opacity 0.25s,
+      margin 0.35s var(--ease),
+      max-height 0.35s var(--ease);
+    max-height: 2em;
+    overflow: hidden;
+  }
+
+  .is-compact header :global(.big) {
+    font-size: 32px;
+  }
+
+  .is-compact header :global(.label) {
+    max-height: 0;
+    margin: 0;
+    opacity: 0;
+  }
+
+  .is-compact header {
+    align-items: center;
+    padding-bottom: 12px;
+    box-shadow: 0 1px 0 rgba(20, 22, 28, 0.15);
+  }
+
+  .is-compact .close {
+    width: 40px;
+    height: 40px;
+  }
+
+  .next {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    margin-top: 8px;
+    padding: 24px 0 8px;
+    border: 0;
+    border-top: 1.5px solid currentColor;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .next-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: clamp(36px, 4vw, 64px);
+    transition: gap 0.3s var(--ease);
+  }
+
+  .next-title :global(svg) {
+    width: 0.6em;
+    height: 0.6em;
+  }
+
+  .next:hover .next-title {
+    gap: 24px;
+  }
+
   .close {
     flex: none;
     display: flex;
@@ -179,6 +259,9 @@ const { id, label, bg, class: className } = Astro.props;
     return { top: rect.top + pad, left, width: rect.right - pad - left, height: rect.height - pad * 2 };
   }
 
+  // id окна → функция открытия, для кнопок «Next»
+  const openers = new Map<string, () => void>();
+
   tiles.forEach((tile) => {
     const dialog = document.getElementById(tile.dataset.expand!) as HTMLDialogElement;
     const openBtn = tile.querySelector<HTMLButtonElement>('.open')!;
@@ -238,6 +321,20 @@ const { id, label, bg, class: className } = Astro.props;
       );
     }
 
+    openers.set(dialog.id, open);
+
+    // сжимаем заголовок при прокрутке; гистерезис, чтобы не дёргался на границе
+    const inner = dialog.querySelector<HTMLElement>('.overlay-inner')!;
+    inner.addEventListener(
+      'scroll',
+      () => {
+        const y = inner.scrollTop;
+        if (y > 120) dialog.classList.add('is-compact');
+        else if (y < 20) dialog.classList.remove('is-compact');
+      },
+      { passive: true },
+    );
+
     openBtn.addEventListener('click', open);
     closeBtn.addEventListener('click', close);
 
@@ -250,6 +347,18 @@ const { id, label, bg, class: className } = Astro.props;
     // …а у немодального Esc ловим сами
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && dialog.open && !dialog.matches(':modal')) close();
+    });
+
+    dialog.querySelector<HTMLButtonElement>('[data-goto]')?.addEventListener('click', (e) => {
+      const target = (e.currentTarget as HTMLElement).dataset.goto!;
+      close();
+      setTimeout(() => openers.get(target)?.(), reduced.matches ? 160 : mobile.matches ? 470 : 620);
+    });
+
+    // при закрытии возвращаем окно к началу
+    dialog.addEventListener('close', () => {
+      inner.scrollTop = 0;
+      dialog.classList.remove('is-compact');
     });
 
     // при смене режима меняются отступы сетки — догоняем, когда она доанимируется

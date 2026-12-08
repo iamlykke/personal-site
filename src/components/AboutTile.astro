@@ -7,9 +7,13 @@ import { copy, about, links } from '../content';
 import { hobbyIcons, type HobbyIcon } from '../icons';
 
 const resume = links.find((link) => link.label === 'Resume')!;
+
+// **так** в тексте опыта — цифры, которые должны бросаться в глаза
+const withMetrics = (text: string) =>
+  text.split(/\*\*(.+?)\*\*/).map((part, i) => ({ part, strong: i % 2 === 1 }));
 ---
 
-<Expandable id="about-dialog" label="About" bg="var(--bg-about)" class="about">
+<Expandable id="about-dialog" label="About" bg="var(--bg-about)" class="about" next={{ id: 'work-dialog', label: 'My work' }}>
   <span class="arrow arrow-corner" aria-hidden="true"><Icon name="arrow" /></span>
   <p class="label">About</p>
   <h1 class="heading">I'm Sergei,<br />a frontend engineer.</h1>
@@ -41,7 +45,7 @@ const resume = links.find((link) => link.label === 'Resume')!;
 
     <section class="section">
       <div class="section-head">
-        <h3 class="label">Experience</h3>
+        <h3 class="label">Career</h3>
         <a class="label resume" href={resume.href} target="_blank" rel="noopener">Full resume <Icon name="arrow" /></a>
       </div>
       <ol class="jobs">
@@ -53,7 +57,9 @@ const resume = links.find((link) => link.label === 'Resume')!;
                 <p class="job-title">
                   {job.company} <span>· {job.role}</span>
                 </p>
-                <p class="job-text">{job.text}</p>
+                <p class="job-text">
+                  {withMetrics(job.text).map(({ part, strong }) => (strong ? <strong class="metric">{part}</strong> : part))}
+                </p>
               </div>
             </li>
           ))
@@ -215,6 +221,17 @@ const resume = links.find((link) => link.label === 'Resume')!;
     max-width: 62ch;
     color: var(--muted);
     font-size: 15px;
+  }
+
+  /* цифра внутри текста — жирная, тёмная и с подчёркиванием маркером */
+  .metric {
+    font-weight: 700;
+    color: var(--ink);
+    background: linear-gradient(transparent 62%, var(--yellow) 62%);
+  }
+
+  :global([data-mode='formal']) .metric {
+    background: none;
   }
 
   /* хобби — 4 карточки 2×2: иконка, название, теги */

@@ -15,7 +15,7 @@ const featuredMedia = featuredProject.video?.poster ?? featuredProject.image;
 const shotRatio = featuredMedia ? `${featuredMedia.width} / ${featuredMedia.height}` : '16 / 10';
 ---
 
-<Expandable id="work-dialog" label="My work" bg="var(--bg-work)" class="work">
+<Expandable id="work-dialog" label="My work" bg="var(--bg-work)" class="work" next={{ id: 'approach-dialog', label: 'How I build' }}>
   <div class:list={['shot', { 'shot-video': featuredProject.video }]} style={`aspect-ratio: ${shotRatio}`}>
     {
       featuredProject.video ? (

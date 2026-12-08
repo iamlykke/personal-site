@@ -1,10 +1,10 @@
 ---
 import Expandable from './Expandable.astro';
 import Icon from './Icon.astro';
-import { stack, stackGroups, stackPreview } from '../content';
+import { stack, stackGroups, stackPreview, stackPrimary } from '../content';
 ---
 
-<Expandable id="stack-dialog" label="Stack" bg="var(--bg-stack)" class="stack">
+<Expandable id="stack-dialog" label="Stack" bg="var(--bg-stack)" class="stack" next={{ id: 'about-dialog', label: 'About me' }}>
   <span class="arrow arrow-corner" aria-hidden="true"><Icon name="arrow" /></span>
   <p class="label">Stack</p>
   <h2 class="heading">Tools I ship with</h2>
@@ -21,7 +21,7 @@ import { stack, stackGroups, stackPreview } from '../content';
   </ul>
 
   <Fragment slot="head">
-    <p class="label">Stack · {stack.length} tools</p>
+    <p class="label">Stack · {stack.length} tools · <span class="legend">filled = daily drivers</span></p>
     <h2 class="heading big">Tools I ship with</h2>
   </Fragment>
 
@@ -33,7 +33,7 @@ import { stack, stackGroups, stackPreview } from '../content';
           <ul class="chips chips-big">
             {group.items.map((name) => (
               <li>
-                <span class="chip">{name}</span>
+                <span class:list={['chip', { 'chip-primary': stackPrimary.includes(name) }]}>{name}</span>
               </li>
             ))}
           </ul>
@@ -148,6 +148,21 @@ import { stack, stackGroups, stackPreview } from '../content';
   .chips-big .chip {
     padding: 12px 20px;
     font-size: 18px;
+  }
+
+  /* основное — залито, остальное спокойнее: список читается не как набор ключевых слов */
+  .chips-big .chip-primary {
+    background: var(--ink);
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .chips-big .chip:not(.chip-primary) {
+    border-color: rgba(20, 22, 28, 0.45);
+  }
+
+  .legend {
+    white-space: nowrap;
   }
 
   @container (max-width: 899px) {

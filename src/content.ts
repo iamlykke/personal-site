@@ -33,13 +33,16 @@ export const stackGroups = [
     title: 'State & data',
     items: ['Redux', 'Redux Toolkit', 'Zustand', 'MobX', 'React Query', 'RxJS', 'Redux-Observable'],
   },
-  { title: 'Backend', items: ['Node.js', 'PostgreSQL', 'Prisma', 'NestJS', 'REST APIs'] },
+  { title: 'Backend', items: ['Node.js', 'PostgreSQL', 'Prisma', 'NestJS', 'Symfony', 'Supabase', 'REST APIs'] },
   { title: 'Testing', items: ['Jest', 'React Testing Library', 'Playwright'] },
-  { title: 'Tooling', items: ['Vite', 'Webpack', 'Git', 'Docker', 'Figma', 'i18next', 'Feature-Sliced Design'] },
-  { title: 'Styling', items: ['Tailwind', 'SCSS', 'CSS Modules', 'Ant Design'] },
+  { title: 'Styling & motion', items: ['Tailwind', 'SCSS', 'CSS Modules', 'Ant Design', 'Motion', 'GSAP'] },
+  { title: 'Tooling & workflow', items: ['Vite', 'Webpack', 'Git', 'Docker', 'i18next', 'Figma', 'Feature-Sliced Design'] },
 ] as const;
 
 export const stack = stackGroups.flatMap((group) => group.items);
+
+// в раскрытом Stack эти чипы залиты — основное видно сразу, остальное фоном
+export const stackPrimary: readonly string[] = ['React', 'TypeScript', 'Next.js', 'Node.js', 'React Query', 'PostgreSQL'];
 
 // на свёрнутой плитке — только главное, весь стек влезает лишь в раскрытую
 export const stackPreview = [
@@ -78,7 +81,7 @@ export const principles = [
 
 export const about = {
   intro: [
-    'I’m a senior frontend engineer with full-stack experience and 6+ years of experience in React, Next.js, TypeScript and Node.js. I build products end to end, from the API and database to the UI. I’ve started projects from an empty repo and taken over old codebases that needed cleaning up, and I like both.',
+    'I’m a senior frontend engineer with a full-stack background: 6+ years with React, Next.js, TypeScript and Node.js. I build products end to end, from the API and database to the UI. I’ve started projects from an empty repo and taken over old codebases that needed cleaning up, and I like both.',
     'What I pay attention to: pages that load fast, animations that don’t stutter, forms that work from the keyboard and layouts that don’t break on a small phone.',
   ],
   facts: [
@@ -92,13 +95,13 @@ export const about = {
       years: '2022 — 2026',
       company: 'Space307',
       role: 'Full-Stack Developer',
-      text: 'Built an internal HR system from scratch, shipped full-stack Next.js apps with PostgreSQL and Prisma, led the page-by-page migration from Symfony to React and turned an internal CRM into a template adopted by 7 teams.',
+      text: 'Built an internal HR system from scratch, shipped full-stack Next.js apps with PostgreSQL and Prisma, led the page-by-page migration from Symfony to React and turned an internal CRM into a template adopted by **7 teams**.',
     },
     {
       years: '2021 — 2022',
       company: 'Greenatom',
       role: 'Frontend Developer',
-      text: 'Worked on a self-service HR portal used daily by 50,000+ employees: org chart with search, real-time modules on RxJS, simpler request forms.',
+      text: 'Worked on a self-service HR portal used daily by **50,000+ employees**: org chart with search, real-time modules on RxJS, simpler request forms.',
     },
   ],
   // icon — ключ иконки из src/icons.ts; тег может быть ссылкой
@@ -147,7 +150,7 @@ export const projects: Project[] = [
   {
     name: 'Place.01',
     description:
-      'Company website for Place.01, a fintech development studio.\nI built the whole site on my own, from the first commit to release.',
+      'Company website for Place.01, a fintech development studio.\nSolo build again, from the first commit to release.',
     stack: ['React', 'TypeScript', 'Vite', 'Motion'],
     host: 'place01.ru',
     url: 'https://place01.ru/',
