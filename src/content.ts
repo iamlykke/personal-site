@@ -179,7 +179,7 @@ export const projects: Project[] = [
   {
     name: 'FlightPal',
     description:
-      'Telegram bot and Mini App for sharing a flight with family: the card goes to any chat, and anyone there taps Refresh to see the flight stage and the plane on its route.\nSolo build end to end: cards rendered to PNG on the server, real flight data with caching and a monthly API budget, Telegram Stars payments, my own VPS.',
+      'Telegram bot and Mini App for sharing a flight with family: they see the flight stage and refresh the card right in the chat.\nRuns on my own VPS, with Telegram Stars payments.',
     stack: ['TypeScript', 'React', 'Node.js', 'Fastify', 'grammY', 'Satori', 'SQLite'],
     host: 't.me',
     url: 'https://t.me/flightpalbot',
