@@ -7,6 +7,7 @@ import space307Portal from './assets/projects/space307-portal.png';
 import axisHrm from './assets/projects/axis-hrm.png';
 import lockdock from './assets/projects/lockdock.png';
 import tvSlides from './assets/projects/tv-slides.png';
+import flightpal from './assets/projects/flightpal.png';
 
 export const site = {
   name: 'Sergei Usachev',
@@ -176,6 +177,15 @@ export const projects: Project[] = [
     image: space307Portal,
   },
   {
+    name: 'FlightPal',
+    description:
+      'Telegram bot and Mini App for sharing a flight with family: the card goes to any chat, and anyone there taps Refresh to see the flight stage and the plane on its route.\nSolo build end to end: cards rendered to PNG on the server, real flight data with caching and a monthly API budget, Telegram Stars payments, my own VPS.',
+    stack: ['TypeScript', 'React', 'Node.js', 'Fastify', 'grammY', 'Satori', 'SQLite'],
+    host: 't.me',
+    url: 'https://t.me/flightpalbot',
+    image: flightpal,
+  },
+  {
     name: 'TV Slides',
     description:
       'Slides for office TVs: upload images and videos with a schedule in the admin panel, and every office screen plays them on a loop. Birthday and work anniversary slides are generated automatically.\nGoogle sign-in with roles, direct uploads to storage, open source.',
@@ -209,7 +219,7 @@ export const projects: Project[] = [
 export const featuredProject = projects[0];
 
 export const copy = {
-  work: 'Websites for Space307 and Place.01, internal HR system and employee portal, plus a Next.js archive of every concert I’ve been to.',
+  work: 'Websites for Space307 and Place.01, internal HR system and employee portal, a Telegram bot for sharing flights, plus a Next.js archive of every concert I’ve been to.',
   approach:
     'Simple code over clever code, TypeScript everywhere, state kept next to where it’s used and speed checked from the first commit.',
   about:
