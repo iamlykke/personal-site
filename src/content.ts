@@ -8,6 +8,7 @@ import axisHrm from './assets/projects/axis-hrm.png';
 import lockdock from './assets/projects/lockdock.png';
 import tvSlides from './assets/projects/tv-slides.png';
 import flightpal from './assets/projects/flightpal.png';
+import kanga from './assets/projects/kanga.png';
 
 export const site = {
   name: 'Sergei Usachev',
@@ -185,6 +186,15 @@ export const projects: Project[] = [
     url: 'https://t.me/flightpalbot',
     image: flightpal,
   },
+  // ещё не опубликовано: без ссылки, превью некликабельное
+  {
+    name: 'Kanga',
+    description:
+      'Offline-first expense tracker for Android: wallets in their own currencies, recurring payments that debit themselves, debts and spending stats. No accounts, all data stays on the phone.\nIn development, coming soon to Google Play.',
+    stack: ['React Native', 'Expo', 'TypeScript', 'SQLite', 'Drizzle', 'Zustand'],
+    host: 'Google Play · soon',
+    image: kanga,
+  },
   {
     name: 'TV Slides',
     description:
@@ -219,7 +229,7 @@ export const projects: Project[] = [
 export const featuredProject = projects[0];
 
 export const copy = {
-  work: 'Websites for Space307 and Place.01, internal HR system and employee portal, a Telegram bot for sharing flights, plus a Next.js archive of every concert I’ve been to.',
+  work: 'Websites for Space307 and Place.01, internal HR system and employee portal, a Telegram bot for sharing flights, an Android expense tracker, plus a Next.js archive of every concert I’ve been to.',
   approach:
     'Simple code over clever code, TypeScript everywhere, state kept next to where it’s used and speed checked from the first commit.',
   about:
