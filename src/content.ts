@@ -7,7 +7,7 @@ import space307Portal from './assets/projects/space307-portal.png';
 import axisHrm from './assets/projects/axis-hrm.png';
 import lockdock from './assets/projects/lockdock.png';
 import tvSlides from './assets/projects/tv-slides.png';
-import flightpal from './assets/projects/flightpal.png';
+import flightpal from './assets/projects/flightpal-app.png';
 import kanga from './assets/projects/kanga.png';
 import gigmate from './assets/projects/gigmate-app.png';
 
@@ -178,16 +178,15 @@ export const projects: Project[] = [
     url: 'https://www.behance.net/gallery/214946281/Space307-Portal',
     image: space307Portal,
   },
-  {
-    name: 'FlightPal',
-    description:
-      'Telegram bot and Mini App for sharing a flight with family: they see the flight stage and refresh the card right in the chat.\nRuns on my own VPS, with Telegram Stars payments.',
-    stack: ['TypeScript', 'React', 'Node.js', 'Fastify', 'grammY', 'Satori', 'SQLite'],
-    host: 't.me',
-    url: 'https://t.me/flightpalbot',
-    image: flightpal,
-  },
   // ещё не опубликовано: без ссылки, превью некликабельное
+  {
+    name: 'GigMate',
+    description:
+      'Concert app: keep an archive of every show you’ve been to and find people to go to the next one with. Company is matched on real concert history, not on profiles.\nIn development, coming soon to Google Play.',
+    stack: ['React Native', 'Expo', 'TypeScript', 'Expo Router', 'Zustand', 'Supabase'],
+    host: 'Google Play · soon',
+    image: gigmate,
+  },
   {
     name: 'Kanga',
     description:
@@ -197,12 +196,13 @@ export const projects: Project[] = [
     image: kanga,
   },
   {
-    name: 'GigMate',
+    name: 'FlightPal',
     description:
-      'Concert app: keep an archive of every show you’ve been to and find people to go to the next one with. Company is matched on real concert history, not on profiles.\nIn development: runs on demo data for now. Next up are a Supabase backend with realtime chats, setlists from setlist.fm and builds for Google Play and the App Store.',
-    stack: ['React Native', 'Expo', 'TypeScript', 'Expo Router', 'Zustand', 'Supabase'],
-    host: 'In development',
-    image: gigmate,
+      'Telegram bot and Mini App for sharing a flight with family: they see the flight stage and refresh the card right in the chat.\nRuns on my own VPS, with Telegram Stars payments.',
+    stack: ['TypeScript', 'React', 'Node.js', 'Fastify', 'grammY', 'Satori', 'SQLite'],
+    host: 't.me',
+    url: 'https://t.me/flightpalbot',
+    image: flightpal,
   },
   {
     name: 'TV Slides',
