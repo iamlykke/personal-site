@@ -7,9 +7,9 @@ import space307Portal from './assets/projects/space307-portal.png';
 import axisHrm from './assets/projects/axis-hrm.png';
 import lockdock from './assets/projects/lockdock.png';
 import tvSlides from './assets/projects/tv-slides.png';
-import flightpal from './assets/projects/flightpal-app.png';
-import kanga from './assets/projects/kanga.png';
-import gigmate from './assets/projects/gigmate-app.png';
+import flightpal from './assets/projects/flightpal-phones.png';
+import kanga from './assets/projects/kanga-phones.png';
+import gigmate from './assets/projects/gigmate-phones.png';
 
 export const site = {
   name: 'Sergei Usachev',
