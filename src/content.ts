@@ -9,6 +9,7 @@ import lockdock from './assets/projects/lockdock.png';
 import tvSlides from './assets/projects/tv-slides.png';
 import flightpal from './assets/projects/flightpal.png';
 import kanga from './assets/projects/kanga.png';
+import gigmate from './assets/projects/gigmate-app.png';
 
 export const site = {
   name: 'Sergei Usachev',
@@ -196,6 +197,14 @@ export const projects: Project[] = [
     image: kanga,
   },
   {
+    name: 'GigMate',
+    description:
+      'Concert app: keep an archive of every show you’ve been to and find people to go to the next one with. Company is matched on real concert history, not on profiles.\nIn development: runs on demo data for now. Next up are a Supabase backend with realtime chats, setlists from setlist.fm and builds for Google Play and the App Store.',
+    stack: ['React Native', 'Expo', 'TypeScript', 'Expo Router', 'Zustand', 'Supabase'],
+    host: 'In development',
+    image: gigmate,
+  },
+  {
     name: 'TV Slides',
     description:
       'Slides for office TVs: upload images and videos with a schedule in the admin panel, and every office screen plays them on a loop. Birthday and work anniversary slides are generated automatically.\nGoogle sign-in with roles, direct uploads to storage, open source.',
@@ -229,7 +238,7 @@ export const projects: Project[] = [
 export const featuredProject = projects[0];
 
 export const copy = {
-  work: 'Websites for Space307 and Place.01, internal HR system and employee portal, a Telegram bot for sharing flights, an Android expense tracker, plus a Next.js archive of every concert I’ve been to.',
+  work: 'Websites for Space307 and Place.01, internal HR system and employee portal, a Telegram bot for sharing flights, an Android expense tracker, a concert app for finding company to go with, plus a Next.js archive of every concert I’ve been to.',
   approach:
     'Simple code over clever code, TypeScript everywhere, state kept next to where it’s used and speed checked from the first commit.',
   about:
