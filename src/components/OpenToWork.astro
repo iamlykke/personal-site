@@ -1,102 +1,49 @@
 ---
-// лента «Open to work» поперёк фото: наклеенная жёлтая и бегущая, только в Casual
+// бейдж «Open to work» на фото — как статус «онлайн», вместо наклонной ленты
 import { links } from '../content';
 
 const email = links.find((link) => link.label === 'Email')!;
-// две одинаковые половины — сдвигаем на -50%, и лента идёт без шва
-const items = Array.from({ length: 12 }, (_, i) => (i % 2 === 0 ? 'Open to work' : 'Hire me'));
 ---
 
 <!-- клик копирует адрес (copy-email.ts), без буфера откроется почта -->
 <a class="hire" href={email.href} aria-label="Open to work. Copy my email">
-  <span class="hire-track" aria-hidden="true">
-    {items.map((item) => <span>{item}</span>)}
-  </span>
+  <span class="dot" aria-hidden="true"></span>
+  Open to work
 </a>
 
 <style>
   .hire {
     position: absolute;
-    left: 0;
-    right: 0;
-    /* у самого низа фото — так лента не закрывает лицо даже на низких широких плитках */
-    bottom: 22px;
+    left: 18px;
+    bottom: 18px;
     z-index: 2;
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    height: 44px;
-    overflow: hidden;
-    background: var(--ink);
-    color: #fff;
-    font: 500 13px/1 var(--mono);
-    letter-spacing: 0.08em;
+    gap: 8px;
+    height: 34px;
+    padding: 0 14px 0 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.94);
+    color: var(--ink);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+    font: 500 12px/1 var(--mono);
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     transition:
-      background 0.4s,
-      color 0.4s,
-      rotate 0.5s;
-  }
-
-  .hire-track {
-    display: flex;
-    flex: none;
-    white-space: nowrap;
-  }
-
-  .hire-track span {
-    padding: 0 14px;
-  }
-
-  .hire-track span::after {
-    content: '·';
-    margin-left: 28px;
+      background 0.3s,
+      color 0.3s;
   }
 
   .hire:hover {
-    background: var(--accent);
+    background: var(--ink);
     color: #fff;
   }
 
-  /* в Formal фото без ленты */
-  :global([data-mode='formal']) .hire {
-    display: none;
-  }
-
-  /* наклонённой ленте нужен запас по краям, иначе видны её углы */
-  :global([data-mode='informal']) .hire {
-    left: -24px;
-    right: -24px;
-    /* наклон поднимает правый край — чуть выше, чтобы левый не уходил за плитку */
-    bottom: 34px;
-    rotate: -4deg;
-    background: var(--yellow);
-    color: var(--ink);
-    box-shadow: 0 2px 8px rgba(20, 22, 28, 0.15);
-  }
-
-  :global([data-mode='informal']) .hire:hover {
-    rotate: -2deg;
-    background: var(--accent);
-    color: #fff;
-  }
-
-  :global([data-mode='informal']) .hire-track {
-    animation: hire-scroll 24s linear infinite;
-  }
-
-  .hire:hover .hire-track {
-    animation-play-state: paused;
-  }
-
-  @keyframes hire-scroll {
-    to {
-      translate: -50% 0;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    :global([data-mode='informal']) .hire-track {
-      animation: none;
-    }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: oklch(0.72 0.17 150);
+    box-shadow: 0 0 0 3px oklch(0.72 0.17 150 / 0.25);
   }
 </style>

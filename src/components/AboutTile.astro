@@ -8,13 +8,27 @@ import { hobbyIcons, type HobbyIcon } from '../icons';
 import { Picture } from 'astro:assets';
 
 const resume = links.find((link) => link.label === 'Resume')!;
+const email = links.find((link) => link.label === 'Email')!;
 ---
 
 <Expandable id="about-dialog" label="About" bg="var(--bg-about)" class="about">
   <span class="arrow arrow-corner" aria-hidden="true"><Icon name="arrow" /></span>
-  <p class="label">About</p>
-  <h1 class="heading">I'm Sergei,<br />a frontend engineer.</h1>
-  <p class="text">{copy.about}</p>
+  <p class="label">Sergei Usachev · Frontend Engineer</p>
+  <h1 class="heading">{copy.headline}</h1>
+  <ul class="proof">
+    {
+      copy.proof.map((item) => (
+        <li>
+          <strong>{item.value}</strong>
+          <span>{item.label}</span>
+        </li>
+      ))
+    }
+  </ul>
+  <div class="cta">
+    <a class="cta-main" href={email.href}>Email me</a>
+    <a class="cta-alt" href={resume.href} target="_blank" rel="noopener">Resume <Icon name="arrow" /></a>
+  </div>
 
   <Fragment slot="head">
     <p class="label">About</p>
@@ -134,8 +148,77 @@ const resume = links.find((link) => link.label === 'Resume')!;
   }
 
   :global(.about) h1 {
-    font-size: var(--fs-about);
+    max-width: 14ch;
+    font-size: calc(var(--fs-about) * 0.82);
     line-height: 0.98;
+  }
+
+  /* цифры-доказательства под заголовком */
+  .proof {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(20, 22, 28, 0.12);
+  }
+
+  .proof li {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .proof strong {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .proof span {
+    font-size: 12px;
+    line-height: 1.35;
+    color: var(--muted);
+  }
+
+  /* кнопки поверх .open — иначе клик раскрыл бы плитку */
+  .cta {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .cta a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 40px;
+    padding: 0 18px;
+    border-radius: 999px;
+    font-weight: 600;
+    transition:
+      background 0.25s,
+      color 0.25s;
+  }
+
+  .cta-main {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .cta-main:hover {
+    background: var(--accent);
+  }
+
+  .cta-alt {
+    border: 1.5px solid rgba(20, 22, 28, 0.2);
+  }
+
+  .cta-alt:hover {
+    border-color: var(--ink);
   }
 
   .body {

@@ -57,7 +57,18 @@ import portraitInformal from '../assets/photos/portrait-informal.jpg';
           <p class="label">Contacts</p>
           <ul>
             {
-              links.map((link) => (
+              links.slice(0, 3).map((link) => (
+                <li>
+                  <a href={link.href} target="_blank" rel="noopener">
+                    {link.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+          <ul class="links-minor">
+            {
+              links.slice(3).map((link) => (
                 <li>
                   <a href={link.href} target="_blank" rel="noopener">
                     {link.label}
@@ -105,7 +116,8 @@ import portraitInformal from '../assets/photos/portrait-informal.jpg';
   .grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-template-rows: repeat(2, minmax(0, 1fr));
+    /* верхний ряд (фото, кто я, работы) — главный, он крупнее */
+    grid-template-rows: minmax(0, 1.35fr) minmax(0, 1fr);
     gap: var(--gap);
     height: 100%;
     padding: var(--gap);
@@ -206,6 +218,25 @@ import portraitInformal from '../assets/photos/portrait-informal.jpg';
 
   .links li:nth-child(4n + 4) a {
     --hl: var(--lavender);
+  }
+
+  :global([data-mode='informal']) .links ul:first-of-type a {
+    text-transform: none;
+    letter-spacing: -0.03em;
+  }
+
+  /* соцсети — мелким рядом: для найма важны первые три */
+  .links .links-minor {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+    margin-top: 6px;
+  }
+
+  .links .links-minor a {
+    font: 500 13px/1.6 var(--mono);
+    letter-spacing: 0.06em;
+    color: var(--muted);
   }
 
   :global([data-mode='formal']) .links a:hover {

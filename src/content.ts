@@ -226,4 +226,10 @@ export const copy = {
   about:
     'Based in Serbia. I’ve been building websites and web apps with React, Next.js and TypeScript for 6+ years, frontend and backend.',
   marquee: 'OPEN TO NEW OPPORTUNITIES',
+  headline: 'I build fast React & Next.js products, end to end.',
+  proof: [
+    { value: '6+ yrs', label: 'React, Next.js, TypeScript, Node.js' },
+    { value: '50k+', label: 'daily users on an HR portal I built for' },
+    { value: '7 teams', label: 'adopted my CRM template' },
+  ],
 };

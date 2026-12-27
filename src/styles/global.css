@@ -48,12 +48,25 @@
   --muted: #3b3e47;
   --label: #42454e;
   --bg-photo: #d3d7e0;
-  /* цвета расставлены «шахматкой» по позициям в сетке, а не по смыслу плиток */
+  /* один акцент — на работах, остальное нейтральное: глазу сразу ясно, куда смотреть */
   --bg-about: #ffffff;
   --bg-work: var(--yellow);
   --bg-links: #f4f5f8;
-  --bg-approach: var(--pink);
-  --bg-stack: var(--mint);
+  --bg-approach: #e7e9ee;
+  --bg-stack: #ffffff;
+}
+
+/* рамка в Casual — графитовая вместо синей, пастель на синем выглядела игрушечно */
+[data-mode='informal'] body {
+  background: var(--ink);
+}
+
+/* заголовки обычным регистром: капс остаётся только в Formal */
+[data-mode='informal'] .tile .heading:not(.big) {
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  text-transform: none;
 }
 
 @media (max-width: 899px) {
