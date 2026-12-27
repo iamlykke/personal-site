@@ -198,10 +198,10 @@ export const projects: Project[] = [
   {
     name: 'FlightPal',
     description:
-      'Telegram bot and Mini App for sharing a flight with family: they see the flight stage and refresh the card right in the chat.\nRuns on my own VPS, with Telegram Stars payments.',
+      'Flight tracker in Telegram: add your own flights or those of people close to you, and the bot messages you about delays, gate changes and cancellations. Any flight can be shared in a chat as a card that anyone there can refresh.\nBot and Mini App, running on my own VPS.',
     stack: ['TypeScript', 'React', 'Node.js', 'Fastify', 'grammY', 'Satori', 'SQLite'],
-    host: 't.me',
-    url: 'https://t.me/flightpalbot',
+    host: 'iamlykke.github.io',
+    url: 'https://iamlykke.github.io/lykkeapps/flightpal/',
     image: flightpal,
   },
   {
@@ -238,7 +238,7 @@ export const projects: Project[] = [
 export const featuredProject = projects[0];
 
 export const copy = {
-  work: 'Websites for Space307 and Place.01, internal HR system and employee portal, a Telegram bot for sharing flights, an Android expense tracker, a concert app for finding company to go with, plus a Next.js archive of every concert I’ve been to.',
+  work: 'Websites for Space307 and Place.01, internal HR system and employee portal, a flight tracker in Telegram, an Android expense tracker, a concert app for finding company to go with, plus a Next.js archive of every concert I’ve been to.',
   approach:
     'Simple code over clever code, TypeScript everywhere, state kept next to where it’s used and speed checked from the first commit.',
   about:
