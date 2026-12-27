@@ -178,15 +178,17 @@ export const projects: Project[] = [
     url: 'https://www.behance.net/gallery/214946281/Space307-Portal',
     image: space307Portal,
   },
-  // ещё не опубликовано: без ссылки, превью некликабельное
+  // ещё не в Google Play: ссылка ведёт на страницу проекта
   {
     name: 'GigMate',
     description:
       'Concert app: keep an archive of every show you’ve been to and find people to go to the next one with. Company is matched on real concert history, not on profiles.\nIn development, coming soon to Google Play.',
     stack: ['React Native', 'Expo', 'TypeScript', 'Expo Router', 'Zustand', 'Supabase'],
     host: 'Google Play · soon',
+    url: 'https://iamlykke.github.io/lykkeapps/gig-mate/',
     image: gigmate,
   },
+  // ещё не опубликовано: без ссылки, превью некликабельное
   {
     name: 'Kanga',
     description:
